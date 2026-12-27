@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PixelCut AI
 
-## Getting Started
+Removes the background of a photo in your browser. The photo is never uploaded to a server.
 
-First, run the development server:
+![A ball before and after its background was removed](docs/screenshot.png)
+
+## Features
+
+- Drop or choose a PNG, JPG or WEBP image of up to 15 MB
+- Compare before and after with a slider
+- Keep the background transparent, or make it white, black or your own image
+- Download the result as a PNG
+
+## How it works
+
+The work is done by [`@imgly/background-removal`](https://github.com/imgly/background-removal-js), which runs an AI model inside the browser. The first time, the browser downloads the model from IMG.LY's server, so the first image takes longer. After that, the time depends on your device.
+
+## Run it locally
+
+You need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/Amit0730/pixelcut-ai-background-remover.git
+cd pixelcut-ai-background-remover
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
+No API key is needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Known issue
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- The GitHub link at the top of the page points to the wrong account.
 
-## Learn More
+## Where to find things
 
-To learn more about Next.js, take a look at the following resources:
+| File | Contents |
+| --- | --- |
+| `src/components/ImageEditor.tsx` | Upload, background removal, colours and download |
+| `src/components/BeforeAfterSlider.tsx` | The before and after slider |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Licence of the background remover
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`@imgly/background-removal` is licensed under the AGPL-3.0. Read its terms before you use this project in a product.
 
-## Deploy on Vercel
+## Built with
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16, React 19, TypeScript, Tailwind CSS, @imgly/background-removal
