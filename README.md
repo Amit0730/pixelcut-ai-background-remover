@@ -29,10 +29,6 @@ npm run dev
 Open http://localhost:3000.
 No API key is needed.
 
-## Known issue
-
-- The GitHub link at the top of the page points to the wrong account.
-
 ## Where to find things
 
 | File | Contents |

@@ -94,6 +94,8 @@ export function ImageEditor() {
 
   const handleDownload = async () => {
     if (!processedImageUrl) return;
+    // The result is always a PNG, whatever the original file was.
+    const resultName = `${originalFile?.name.replace(/\.[^.]+$/, '') || 'result'}.png`;
 
     // To merge with a background color or image, we need to draw it on a canvas
     if (bgColor !== 'transparent' || bgImageUrl) {
@@ -139,13 +141,13 @@ export function ImageEditor() {
       const dataUrl = canvas.toDataURL('image/png');
       const link = document.createElement('a');
       link.href = dataUrl;
-      link.download = `pixelcut-ai-${originalFile?.name || 'result.png'}`;
+      link.download = `pixelcut-ai-${resultName}`;
       link.click();
     } else {
       // Just download the processed image as is (transparent)
       const link = document.createElement('a');
       link.href = processedImageUrl;
-      link.download = `pixelcut-ai-transparent-${originalFile?.name || 'result.png'}`;
+      link.download = `pixelcut-ai-transparent-${resultName}`;
       link.click();
     }
   };
