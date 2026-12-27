@@ -13,7 +13,7 @@ export default function Home() {
             <span className="font-bold text-xl tracking-tight">PixelCut AI</span>
           </div>
           <nav>
-            <a href="https://github.com/amitk/pixelcut-ai-background-remover" target="_blank" rel="noreferrer" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
+            <a href="https://github.com/Amit0730/pixelcut-ai-background-remover" target="_blank" rel="noreferrer" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
               GitHub
             </a>
           </nav>
